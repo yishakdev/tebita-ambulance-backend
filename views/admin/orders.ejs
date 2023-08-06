@@ -65,7 +65,7 @@
       <%}%>
 
       <h1 class="text-center">Pending Orders</h1>
-      <p id="timer" class="text-center">30</p>
+      <p id="timer" class="text-center">10</p>
 
       <table class="table">
         <thead>
@@ -74,8 +74,9 @@
             <th scope="col">Name</th>
             <th scope="col">Phone</th>
             <!-- <th scope="col">Nearby Ambulance</th> -->
-            <th scope="col">Latitude</th>
-            <th scope="col">Longitude</th>
+            <!-- <th scope="col">Latitude</th> -->
+            <!-- <th scope="col">Longitude</th> -->
+            <th>Show Address</th>
             <th scope="col">Delete</th>
           </tr>
         </thead>
@@ -86,8 +87,16 @@
             <th scope="row"><%= orders[i].id %></th>
             <td><%= orders[i].User.name %></td>
             <td><%= orders[i].User.phone %></td>
-            <td><%= orders[i].latitude %></td>
-            <td><%= orders[i].longitude %></td>
+            <!-- <td><%= orders[i].latitude %></td> -->
+            <!-- <td><%= orders[i].longitude %></td> -->
+            <td>
+              <button
+                class="btn btn-sm btn-secondary"
+                onclick="showLocation('<%= orders[i].latitude %>', '<%= orders[i].longitude %>')"
+              >
+                Show Address
+              </button>
+            </td>
             <td>
               <a
                 href="/admin/orders/delete/<%= orders[i].id %>"
@@ -110,7 +119,7 @@
 
     <script>
       function startTimer() {
-        var timeleft = 30;
+        var timeleft = 10;
         var downloadTimer = setInterval(function () {
           if (timeleft <= 0) {
             clearInterval(downloadTimer);
@@ -128,7 +137,10 @@
         startTimer();
       }
 
-      function showLocation(latitude, longitude) {}
+      function showLocation(latitude, longitude) {
+        window.location =
+          "http://maps.google.com/?q=" + latitude + "," + longitude;
+      }
     </script>
   </body>
 </html>

@@ -1,9 +1,9 @@
 {
   "development": {
-    "username": "melmejanet_main",
-    "password": "B3wH8yY1wX9aU5s",
-    "database": "melmejanet_ambulance",
-    "host": "melmeja.net",
+    "username": "root",
+    "password": null,
+    "database": "tebita_ambulance",
+    "host": "127.0.0.1",
     "dialect": "mysql"
   },
   "test": {
