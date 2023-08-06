@@ -3,7 +3,7 @@
     "username": "melmejanet_main",
     "password": "B3wH8yY1wX9aU5s",
     "database": "melmejanet_ambulance",
-    "host": "127.0.0.1",
+    "host": "melmeja.net",
     "dialect": "mysql"
   },
   "test": {
