@@ -1,0 +1,23 @@
+{
+  "development": {
+    "username": "melmejanet_main",
+    "password": "B3wH8yY1wX9aU5s",
+    "database": "melmejanet_ambulance",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  },
+  "test": {
+    "username": "root",
+    "password": null,
+    "database": "database_test",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  },
+  "production": {
+    "username": "root",
+    "password": null,
+    "database": "database_production",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <nav
+      class="navbar navbar-expand-lg bg-body-tertiary bg-dark border-bottom border-body"
+      data-bs-theme="dark"
+    >
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/admin">Tebita Ambulance</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavDropdown"
+          aria-controls="navbarNavDropdown"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" aria-current="page" href="/admin">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" aria-current="page" href="/admin/users"
+                >Users</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="/admin/orders">Orders</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/admin/ambulances">Ambulances</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/logout">Logout</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-5">
+      <% if (error !="" ){ %>
+      <div class="alert alert-danger mt-3">
+        <li><%= error %></li>
+      </div>
+      <%}%> <% if (message !="" ){ %>
+      <div class="alert alert-success mt-3">
+        <li><%= message %></li>
+      </div>
+      <%}%>
+
+      <h1 class="text-center">Pending Orders</h1>
+      <p id="timer" class="text-center">30</p>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Phone</th>
+            <!-- <th scope="col">Nearby Ambulance</th> -->
+            <th scope="col">Latitude</th>
+            <th scope="col">Longitude</th>
+            <th scope="col">Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (var i = 0; i < orders.length; i++) { %>
+
+          <tr>
+            <th scope="row"><%= orders[i].id %></th>
+            <td><%= orders[i].User.name %></td>
+            <td><%= orders[i].User.phone %></td>
+            <td><%= orders[i].latitude %></td>
+            <td><%= orders[i].longitude %></td>
+            <td>
+              <a
+                href="/admin/orders/delete/<%= orders[i].id %>"
+                class="btn btn-sm btn-danger"
+                >Delete</a
+              >
+            </td>
+          </tr>
+
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      function startTimer() {
+        var timeleft = 30;
+        var downloadTimer = setInterval(function () {
+          if (timeleft <= 0) {
+            clearInterval(downloadTimer);
+            refreshOrders();
+          }
+          document.getElementById("timer").innerText = timeleft;
+          timeleft -= 1;
+        }, 1000);
+      }
+
+      startTimer();
+
+      function refreshOrders() {
+        window.location = window.location;
+        startTimer();
+      }
+
+      function showLocation(latitude, longitude) {}
+    </script>
+  </body>
+</html>
