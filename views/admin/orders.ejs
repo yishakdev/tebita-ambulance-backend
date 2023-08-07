@@ -90,12 +90,12 @@
             <!-- <td><%= orders[i].latitude %></td> -->
             <!-- <td><%= orders[i].longitude %></td> -->
             <td>
-              <button
+              <a
                 class="btn btn-sm btn-secondary"
-                onclick="showLocation('<%= orders[i].latitude %>', '<%= orders[i].longitude %>')"
+                href="http://maps.google.com/?q=<%= orders[i].latitude %>,<%= orders[i].longitude %>"
               >
                 Show Address
-              </button>
+              </a>
             </td>
             <td>
               <a
@@ -137,10 +137,10 @@
         startTimer();
       }
 
-      function showLocation(latitude, longitude) {
-        window.location =
-          "http://maps.google.com/?q=" + latitude + "," + longitude;
-      }
+      // function showLocation(latitude, longitude) {
+      //   window.location =
+      //     "http://maps.google.com/?q=" + latitude + "," + longitude;
+      // }
     </script>
   </body>
 </html>
