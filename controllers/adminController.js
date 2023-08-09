@@ -60,7 +60,7 @@ const adminController = {
       const orders = await models.Order.findAll({
         where: {
           status: "pending",
-          user_id: !null,
+          ambulance_id: null,
         },
         include: [models.User],
       });
