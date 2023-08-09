@@ -74,9 +74,17 @@ const ambulanceController = {
       });
 
       if (checkRequest) {
-        return res.status(200).json(checkRequest);
+        return res.status(200).json({
+          messageType: "alert",
+          message: "Order Available!",
+          latitude: checkRequest.latitude,
+          longitude: checkRequest.longitude
+        });
       } else {
-        return res.status(200).json("null");
+        return res.status(200).json({
+          messageType: "alert",
+          message: "No Orders!",
+        });
       }
     } catch (err) {
       return res.status(500).json({
