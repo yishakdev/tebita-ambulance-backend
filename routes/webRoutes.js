@@ -31,5 +31,15 @@ router.get(
   hasAuthAdmin,
   adminController.deleteAmbulance
 );
+router.get(
+  "/admin/ambulances/send-ambulance/:order_id",
+  hasAuthAdmin,
+  adminController.sendAmbulance
+);
+router.post(
+  "/admin/ambulances/send-ambulance/:order_id",
+  hasAuthAdmin,
+  adminController.sendAmbulancePost
+);
 
 module.exports = router;

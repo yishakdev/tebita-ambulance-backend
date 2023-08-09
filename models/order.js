@@ -10,6 +10,7 @@ module.exports = (sequelize, DataTypes) => {
     static associate(models) {
       // define association here
       this.belongsTo(models.User, { foreignKey: "user_id" });
+      this.belongsTo(models.Ambulance, { foreignKey: "ambulance_id" });
     }
   }
   Order.init(

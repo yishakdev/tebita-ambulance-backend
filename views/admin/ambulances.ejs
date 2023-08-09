@@ -73,19 +73,13 @@
               type="text"
               name="title"
               class="form-control mb-3"
-              placeholder="Title..."
+              placeholder="Ambulance Name..."
             />
             <input
               type="text"
-              name="latitude"
+              name="password"
               class="form-control mb-3"
-              placeholder="Latitude..."
-            />
-            <input
-              type="text"
-              name="longitude"
-              class="form-control mb-3"
-              placeholder="Longitude..."
+              placeholder="Password..."
             />
             <div class="d-grid">
               <button class="btn btn-primary" type="submit">Create</button>
@@ -99,10 +93,8 @@
       <table class="table">
         <thead>
           <tr>
-            <th scope="col">#</th>
+            <th scope="col">Ambulance ID</th>
             <th scope="col">Title</th>
-            <th scope="col">Longitude</th>
-            <th scope="col">Latitude</th>
             <th scope="col">Status</th>
             <th scope="col">Delete</th>
           </tr>
@@ -113,8 +105,6 @@
           <tr>
             <th scope="row"><%= ambulances[i].id %></th>
             <td><%= ambulances[i].title %></td>
-            <td><%= ambulances[i].longitude %></td>
-            <td><%= ambulances[i].latitude %></td>
             <td><%= ambulances[i].status %></td>
             <td>
               <a

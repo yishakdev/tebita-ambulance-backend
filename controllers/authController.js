@@ -215,7 +215,7 @@ const authController = {
         return res.redirect("back");
       }
 
-      if (user.role != "admin" || user.role == "ambulance") {
+      if (user.role != "admin") {
         req.flash("error", "Wrong Login Credentials!");
         return res.redirect("back");
       }

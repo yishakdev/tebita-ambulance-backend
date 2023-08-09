@@ -1,5 +1,7 @@
 const models = require("../models");
 const Joi = require("joi");
+const bcrypt = require("bcrypt");
+const { v4: uuid } = require("uuid");
 
 const adminController = {
   home: async function (req, res) {
@@ -58,6 +60,7 @@ const adminController = {
       const orders = await models.Order.findAll({
         where: {
           status: "pending",
+          user_id: !null,
         },
         include: [models.User],
       });
@@ -102,16 +105,14 @@ const adminController = {
     try {
       const validationSchema = Joi.compile({
         Title: Joi.string().required(),
-        Longitude: Joi.string().required(),
-        Latitude: Joi.string().required(),
+        Password: Joi.string().min(8).required(),
       });
 
       try {
         Joi.attempt(
           {
             Title: req.body.title,
-            Longitude: req.body.longitude,
-            Latitude: req.body.latitude,
+            Password: req.body.password,
           },
           validationSchema
         );
@@ -122,9 +123,9 @@ const adminController = {
 
       const createAmbulance = await models.Ambulance.create({
         title: req.body.title,
-        longitude: req.body.longitude,
-        latitude: req.body.latitude,
-        status: "free",
+        password: (await bcrypt.hash(req.body.password, 10)).toString(),
+        status: "FREE",
+        token: uuid(),
       });
 
       if (createAmbulance) {
@@ -172,6 +173,89 @@ const adminController = {
       }
     } catch (err) {
       return res.send("Something Went Wrong!");
+    }
+  },
+  sendAmbulance: async function (req, res) {
+    try {
+      const ambulances = await models.Ambulance.findAll({
+        where: {
+          status: "FREE",
+        },
+      });
+
+      return res.render("admin/send-ambulance", {
+        order_id: req.params.order_id,
+        error: req.flash("error"),
+        message: req.flash("message"),
+        ambulances: ambulances,
+      });
+    } catch (err) {
+      return res.status(500).json({
+        messageType: "error",
+        message: "Something Went Wrong!",
+      });
+    }
+  },
+  sendAmbulancePost: async function (req, res) {
+    try {
+      const validationSchema = Joi.compile({
+        Ambulance: Joi.string().required(),
+      });
+
+      try {
+        Joi.attempt(
+          {
+            Ambulance: req.body.ambulance_id,
+          },
+          validationSchema
+        );
+      } catch (err) {
+        req.flash("error", err.message);
+        return res.redirect("back");
+      }
+
+      const order = await models.Order.findOne({
+        where: {
+          id: req.params.order_id,
+        },
+      });
+
+      // Create New Order (For The Ambulance)
+      const createNewOrder = await models.Order.create({
+        ambulance_id: req.body.ambulance_id,
+        latitude: order.latitude,
+        longitude: order.longitude,
+        status: "pending",
+      });
+
+      // Delete The Old Order (For The Admin)
+      const deleteOldOrder = await models.Order.destroy({
+        where: {
+          id: req.params.order_id,
+        },
+      });
+
+      // Update The Ambulance To Status To Busy
+      const updateAmbulance = await models.Ambulance.update(
+        {
+          status: "BUSY",
+        },
+        {
+          where: {
+            id: req.body.ambulance_id,
+          },
+        }
+      );
+
+      if (createNewOrder && deleteOldOrder && updateAmbulance) {
+        req.flash("message", "Ambulance Sent Successfully!");
+        return res.redirect("/admin/orders");
+      }
+    } catch (err) {
+      return res.status(500).json({
+        messageType: "error",
+        message: "Something Went Wrong!",
+      });
     }
   },
 };
