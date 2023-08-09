@@ -76,7 +76,7 @@ const ambulanceController = {
       if (checkRequest) {
         return res.status(200).json(checkRequest);
       } else {
-        return res.status(200).json(null);
+        return res.status(200).json("null");
       }
     } catch (err) {
       return res.status(500).json({
