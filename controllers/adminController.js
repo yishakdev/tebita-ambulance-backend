@@ -263,12 +263,18 @@ const adminController = {
             body: 'New Request on Teblita Abulance. Please Go To Specified Location As Soon As Possible.' 
         }
       }
-      const sendNotification = await fcm.send(message);
+      const sendNotification = await fcm.send(message, function(err, response){
+        if (err) {
+            console.log("Something Has Gone Wrong!");
+        } else {
+            console.log("Successfully Sent With Response: ", response);
+        }
 
-      if (createNewOrder && deleteOldOrder && updateAmbulance && sendNotification) {
-        req.flash("message", "Ambulance Sent Successfully!");
-        return res.redirect("/admin/orders");
-      }
+        if (createNewOrder && deleteOldOrder && updateAmbulance) {
+          req.flash("message", "Ambulance Sent Successfully!");
+          return res.redirect("/admin/orders");
+        }
+      });
     // } catch (err) {
     //   return res.status(500).json({
     //     messageType: "error",
