@@ -198,7 +198,7 @@ const adminController = {
     }
   },
   sendAmbulancePost: async function (req, res) {
-    // try {
+    try {
       const validationSchema = Joi.compile({
         Ambulance: Joi.string().required(),
       });
@@ -257,13 +257,12 @@ const adminController = {
       const fcm = new FCM(process.env.FCM_KEY);
       const message = {
         to: ambulance.fcm_token, 
-        // collapse_key: 'your_collapse_key',
         notification: {
-            title: 'New Request...', 
-            body: 'New Request on Teblita Abulance. Please Go To Specified Location As Soon As Possible.' 
+            title: 'New Request Available...', 
+            body: 'New Request Available on Teblita Abulance. Please Go To Specified Location As Soon As Possible.' 
         }
       }
-      const sendNotification = await fcm.send(message, function(err, response){
+      const sendNotification = fcm.send(message, function(err, response){
         if (err) {
             console.log("Something Has Gone Wrong!");
         } else {
@@ -275,12 +274,13 @@ const adminController = {
           return res.redirect("/admin/orders");
         }
       });
-    // } catch (err) {
-    //   return res.status(500).json({
-    //     messageType: "error",
-    //     message: "Something Went Wrong!",
-    //   });
-    // }
+
+    } catch (err) {
+      return res.status(500).json({
+        messageType: "error",
+        message: "Something Went Wrong!",
+      });
+    }
   },
 };
 
