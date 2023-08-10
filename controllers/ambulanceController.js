@@ -8,6 +8,7 @@ const ambulanceController = {
       const validationSchema = Joi.compile({
         "Ambulance Id": Joi.string().required(),
         Password: Joi.string().required(),
+        "FCM Token": Joi.string().required(),
       });
 
       try {
@@ -15,6 +16,7 @@ const ambulanceController = {
           {
             "Ambulance Id": req.body.ambulance_id,
             Password: req.body.password,
+            "FCM Token": req.body.fcm_token,
           },
           validationSchema
         );
@@ -50,13 +52,24 @@ const ambulanceController = {
         });
       }
 
-      return res.status(200).json({
-        messageType: "alert",
-        message: "Login Successful!",
-        id: checkUser.id,
-        title: checkUser.title,
-        token: checkUser.token,
-      });
+      // Update FCM Token
+      const updateUser = await models.Ambulance.update({
+        fcm_token: req.body.fcm_token
+      }, {
+        where: {
+          id: req.body.ambulance_id
+        }
+      })
+
+      if (updateUser) {
+        return res.status(200).json({
+          messageType: "alert",
+          message: "Login Successful!",
+          id: checkUser.id,
+          title: checkUser.title,
+          token: checkUser.token,
+        });
+      }
     } catch (err) {
       return res.status(500).json({
         messageType: "error",

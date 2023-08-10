@@ -20,6 +20,9 @@ module.exports = {
       token: {
         type: Sequelize.STRING,
       },
+      fcm_token: {
+        type: Sequelize.STRING,
+      },
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE,

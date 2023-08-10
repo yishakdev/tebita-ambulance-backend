@@ -17,6 +17,7 @@ module.exports = (sequelize, DataTypes) => {
       password: DataTypes.STRING,
       status: DataTypes.STRING,
       token: DataTypes.STRING,
+      fcm_token: DataTypes.STRING,
     },
     {
       sequelize,

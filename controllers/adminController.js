@@ -2,6 +2,7 @@ const models = require("../models");
 const Joi = require("joi");
 const bcrypt = require("bcrypt");
 const { v4: uuid } = require("uuid");
+const FCM = require("fcm-node");
 
 const adminController = {
   home: async function (req, res) {
@@ -197,7 +198,7 @@ const adminController = {
     }
   },
   sendAmbulancePost: async function (req, res) {
-    try {
+    // try {
       const validationSchema = Joi.compile({
         Ambulance: Joi.string().required(),
       });
@@ -247,16 +248,33 @@ const adminController = {
         }
       );
 
-      if (createNewOrder && deleteOldOrder && updateAmbulance) {
+      // Send Push Notification Here
+      const ambulance = await models.Ambulance.findOne({
+        where: {
+          id: req.body.ambulance_id
+        }
+      })
+      const fcm = new FCM(process.env.FCM_KEY);
+      const message = {
+        to: ambulances.fcm_token, 
+        // collapse_key: 'your_collapse_key',
+        notification: {
+            title: 'New Request...', 
+            body: 'New Request on Teblita Abulance. Please Go To Specified Location As Soon As Possible.' 
+        }
+      }
+      const sendNotification = await fcm.send(message);
+
+      if (createNewOrder && deleteOldOrder && updateAmbulance && sendNotification) {
         req.flash("message", "Ambulance Sent Successfully!");
         return res.redirect("/admin/orders");
       }
-    } catch (err) {
-      return res.status(500).json({
-        messageType: "error",
-        message: "Something Went Wrong!",
-      });
-    }
+    // } catch (err) {
+    //   return res.status(500).json({
+    //     messageType: "error",
+    //     message: "Something Went Wrong!",
+    //   });
+    // }
   },
 };
 
