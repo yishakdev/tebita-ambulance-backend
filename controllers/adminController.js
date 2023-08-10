@@ -256,7 +256,7 @@ const adminController = {
       })
       const fcm = new FCM(process.env.FCM_KEY);
       const message = {
-        to: ambulances.fcm_token, 
+        to: ambulance.fcm_token, 
         // collapse_key: 'your_collapse_key',
         notification: {
             title: 'New Request...', 
